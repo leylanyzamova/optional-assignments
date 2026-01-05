@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Chart Visualization</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .controls, .chart-type-controls, .theme-controls {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        button {
+            margin-right: 10px;
+            margin-bottom: 5px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        input[type="range"] {
+            width: 200px;
+            margin-right: 10px;
+        }
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            margin-right: 10px;
+        }
+        .stats-panel {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        #myChart {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+        }
+        label {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Enhanced Chart Visualization</h1>
+        <canvas id="myChart" width="800" height="400"></canvas>
+
+        <div class="controls">
+            <button id="start-pause">Pause</button>
+            <label for="speed-slider">Speed:</label>
+            <input type="range" id="speed-slider" min="100" max="2000" value="1000">
+            <div>
+                <label for="min-value">Min:</label>
+                <input type="number" id="min-value" value="0">
+                <label for="max-value">Max:</label>
+                <input type="number" id="max-value" value="100">
+            </div>
+            <label>
+                <input type="checkbox" id="grid-checkbox" checked> Grid Lines
+            </label>
+            <label>
+                <input type="checkbox" id="smooth-checkbox"> Smooth Lines
+            </label>
+            <button id="reset-chart">Reset Chart</button>
+        </div>
+
+        <div class="chart-type-controls">
+            <button class="chart-type-btn" data-type="line">Line Chart</button>
+            <button class="chart-type-btn" data-type="bar">Bar Chart</button>
+            <button class="chart-type-btn" data-type="area">Area Chart</button>
+            <button class="chart-type-btn" data-type="scatter">Scatter Plot</button>
+        </div>
+
+        <div class="theme-controls">
+            <button class="theme-btn" data-theme="light">Light Mode</button>
+            <button class="theme-btn" data-theme="dark">Dark Mode</button>
+            <button class="theme-btn" data-theme="high-contrast">High Contrast</button>
+        </div>
+
+        <button id="export-chart">Export as PNG</button>
+
+        <div class="stats-panel">
+            <h3>Statistics</h3>
+            <p>Current Value: <span id="current-value">0</span></p>
+            <p>Max Value: <span id="max-value">0</span></p>
+            <p>Min Value: <span id="min-value">0</span></p>
+            <p>Average: <span id="average-value">0</span></p>
+            <p>Trend: <span id="trend">-</span></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
