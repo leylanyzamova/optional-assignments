@@ -1,0 +1,92 @@
+/* --- Requirement 1: Center the entire keyboard on the viewport --- */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f5f5f5;
+}
+
+/* --- Requirement 2: Add border radius for keyboard, keypad and keys --- */
+.keyboard {
+    width: 90vw;
+    max-width: 800px;
+    height: 40vh;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Requirement 3: Make keypad fill 100% of available width --- */
+.keypad {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    border-radius: 0 0 10px 10px;
+    position: relative;
+}
+
+/* --- Requirement 2: Add border radius for keys --- */
+.key {
+    position: relative;
+    height: 100%;
+    box-sizing: border-box;
+    border-radius: 0 0 5px 5px;
+    transition: background-color 0.1s, box-shadow 0.1s; /* Requirement 5: Smooth transitions */
+}
+
+/* --- White keys styling --- */
+.key.white {
+    background-color: white;
+    border: 1px solid #ccc;
+    flex: 1;
+    min-width: 5%;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2); /* Requirement 7: Inset shadow for white keys */
+}
+
+/* --- Black keys styling --- */
+.key.black {
+    background-color: black;
+    width: 30px;
+    height: 60%;
+    margin: 0 -15px;
+    z-index: 1;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.3); /* Requirement 7: Drop shadow for black keys */
+}
+
+/* --- Requirement 4: Hover feedback for white keys --- */
+.key.white:hover {
+    background-color: #f0f0f0;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3); /* Requirement 7: Pressed-in effect */
+}
+
+/* --- Requirement 4: Hover feedback for black keys --- */
+.key.black:hover {
+    background-color: #333;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Requirement 7: Pressed-in effect */
+}
+
+/* --- Requirement 6: Note labels for white keys --- */
+.key.white .label {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #333;
+}
+
+/* --- Requirement 6: Note labels for black keys --- */
+.key.black .label {
+    position: absolute;
+    bottom: 5px;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: white;
+}
